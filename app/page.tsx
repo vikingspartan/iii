@@ -1,65 +1,79 @@
-import Image from "next/image";
+import { Search } from "lucide-react";
+import { Seal } from "@/components/ui/seal";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="min-h-screen bg-background flex flex-col">
+      {/* Hero Section */}
+      <section className="flex-1 flex flex-col items-center justify-center bg-primary text-primary-foreground px-4 py-20 relative overflow-hidden">
+        
+        {/* Decorative Seal */}
+        <div className="absolute top-10 right-10 opacity-10 pointer-events-none animate-pulse">
+           <Seal className="w-48 h-48" />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="max-w-4xl w-full text-center space-y-10 z-10">
+          <div className="space-y-4">
+            <h1 className="text-5xl md:text-7xl font-serif font-bold tracking-tighter text-white">
+              The Standard for <br className="hidden md:block" />
+              <span className="text-accent relative inline-block">
+                Digital Reality.
+                {/* Underline decoration */}
+                <svg className="absolute w-full h-3 -bottom-2 left-0 text-accent" viewBox="0 0 100 10" preserveAspectRatio="none">
+                   <path d="M0 5 Q 50 10 100 5" stroke="currentColor" strokeWidth="2" fill="none" />
+                </svg>
+              </span>
+            </h1>
+            
+            <p className="text-lg md:text-2xl text-slate-300 max-w-2xl mx-auto font-sans font-light leading-relaxed">
+              The Institute of Internet Integrity verifies the identity, humanity, and grade of every digital entity.
+            </p>
+          </div>
+
+          {/* Search Bar */}
+          <div className="max-w-2xl mx-auto w-full">
+            <div className="relative group">
+              <div className="absolute -inset-1 bg-gradient-to-r from-accent to-secondary rounded-lg blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
+              <div className="relative flex items-center w-full bg-white rounded-lg shadow-2xl">
+                <div className="pl-6 pr-4 text-muted-foreground">
+                   <Search className="w-6 h-6" />
+                </div>
+                <input 
+                  type="text" 
+                  placeholder="Enter a Domain to Verify Status (e.g., acme.com)" 
+                  className="w-full h-16 bg-transparent text-foreground text-lg focus:outline-none placeholder:text-muted-foreground/60 font-sans"
+                />
+                <div className="p-2">
+                  <button className="bg-primary hover:bg-primary/90 text-white px-8 h-12 rounded-md font-serif font-bold tracking-wide transition-all shadow-lg transform hover:-translate-y-0.5">
+                    VERIFY
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div className="mt-4 flex justify-center gap-6 text-xs font-mono text-slate-400 uppercase tracking-widest">
+               <span><span className="text-accent">●</span> Secure Audit</span>
+               <span><span className="text-accent">●</span> Federal Grade</span>
+            </div>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* Stats Bar */}
+      <div className="bg-secondary text-secondary-foreground py-6 border-t-4 border-primary-foreground/10 shadow-[inset_0_10px_20px_rgba(0,0,0,0.2)]">
+        <div className="container mx-auto px-4">
+           <div className="flex flex-col md:flex-row justify-center items-center gap-4 md:gap-12 text-sm md:text-base font-mono font-bold tracking-widest opacity-90">
+            <div className="flex items-center gap-3">
+              <span className="text-accent text-xl">1,240,092</span>
+              <span>ENTITIES TRACKED</span>
+            </div>
+            <span className="hidden md:block h-6 w-px bg-white/20"></span>
+            <div className="flex items-center gap-3">
+              <span className="text-destructive text-xl">0.00%</span>
+              <span>SYNTHETIC TOLERANCE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
   );
 }
